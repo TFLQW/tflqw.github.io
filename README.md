@@ -50,5 +50,7 @@ commits the change when a count moves.
 
 - Manual refresh: `python .github/scripts/update_scholar_citations.py`
 - Manual run in CI: Actions → *Update Google Scholar citation counts* → *Run workflow*
-- If Scholar is unreachable, or rejects the GitHub Actions runner with HTTP 403,
-  the pages are left untouched and the next daily run retries automatically.
+- If Scholar is unreachable, rejects the runner with HTTP 403, or a page badge
+  cannot be matched, the workflow fails and leaves the pages untouched. A green
+  run means Scholar was fetched and every badge verified. The next daily run
+  retries automatically; persistent HTTP 403 requires a network that Scholar allows.

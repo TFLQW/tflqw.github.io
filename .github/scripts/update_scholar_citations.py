@@ -94,12 +94,11 @@ def fetch_profile():
     try:
         return scrape(url)
     except ScholarAccessDeniedError as exc:
-        print(
-            "Google Scholar denied this runner (%s); leaving citation counts "
-            "unchanged and retrying at the next scheduled run." % exc,
-            file=sys.stderr,
-        )
-        return None
+        raise SystemExit(
+            "Google Scholar denied this runner (%s); citation counts were NOT "
+            "refreshed. Existing pages are unchanged. Retry from a network "
+            "that can access Google Scholar." % exc
+        ) from exc
     except RuntimeError as exc:
         raise SystemExit("Could not read the Google Scholar profile: %s" % exc)
 
@@ -111,6 +110,8 @@ def parse_counts(page):
         if not title:
             continue
         count = ROW_COUNT_RE.search(row)
+        if count is None:
+            raise SystemExit("Missing citation count for Scholar publication: %s" % title.group(2))
         counts[normalize(title.group(2))] = (
             int(count.group(1)) if count and count.group(1) else 0
         )
@@ -153,13 +154,24 @@ def rewrite(page, counts):
 
 def main():
     profile = fetch_profile()
-    if profile is None:
-        return
     counts = parse_counts(profile)
 
+    pending = []
     for path in PAGES:
         page = path.read_text(encoding="utf-8")
         updated, changed, seen = rewrite(page, counts)
+        badge_count = sum(1 for match in TOKEN_RE.finditer(page) if match.group("badge"))
+        matched_count = sum(
+            1 for match in TOKEN_RE.finditer(updated) if match.group("badge")
+        )
+        if not badge_count or len(seen) != badge_count or matched_count != badge_count:
+            raise SystemExit(
+                "%s: matched %d of %d citation badges; refresh aborted. "
+                "Check publication titles against Google Scholar. No pages were written."
+                % (path.name, len(seen), badge_count)
+            )
+        print("%s: verified %d citation badges against Google Scholar." % (path.name, badge_count))
+        pending.append((path, page, updated, changed))
 
         missing = [key for key in counts if key not in seen]
         if missing:
@@ -171,6 +183,7 @@ def main():
             for key in missing:
                 print("  - " + key, file=sys.stderr)
 
+    for path, page, updated, changed in pending:
         if updated == page:
             print("%s: citation counts are already up to date." % path.name)
             continue

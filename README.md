@@ -42,7 +42,7 @@ Having trouble with Pages? Check out our [documentation](https://docs.github.com
 `Cited by N` text badge after each paper's *Cite* link. The numbers come from the
 public Google Scholar profile
 [`lNvHzJEAAAAJ`](https://scholar.google.com/citations?user=lNvHzJEAAAAJ) and are
-refreshed daily at 08:00 (UTC+2) by the
+refreshed daily starting at 08:17 (fixed UTC+2) by the
 [update-scholar-citations](./.github/workflows/update-scholar-citations.yml)
 workflow, which runs
 [update_scholar_citations.py](./.github/scripts/update_scholar_citations.py) and
@@ -52,5 +52,13 @@ commits the change when a count moves.
 - Manual run in CI: Actions → *Update Google Scholar citation counts* → *Run workflow*
 - If Scholar is unreachable, rejects the runner with HTTP 403, or a page badge
   cannot be matched, the workflow fails and leaves the pages untouched. A green
-  run means Scholar was fetched and every badge verified. The next daily run
-  retries automatically; persistent HTTP 403 requires a network that Scholar allows.
+  refresh means Scholar was fetched and every badge verified (unchanged counts
+  also count as success). Failed runs retry hourly through 23:17 (UTC+2), up to
+  16 scheduled attempts per day. After a successful workflow run, later runs
+  that day skip Scholar requests. The check includes committing and pushing any
+  changed counts, but does not verify the published website's deployment.
+- The daily success check uses GitHub Actions run history; no API key or extra
+  state file is needed. Manual workflow runs always force a refresh. If the run
+  history check fails, the workflow fails rather than silently skipping updates.
+- Scheduling can be delayed by GitHub. If every attempt fails, the next day
+  starts a new round; persistent HTTP 403 requires a network Scholar allows.

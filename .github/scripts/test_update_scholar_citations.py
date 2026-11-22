@@ -12,10 +12,9 @@ spec.loader.exec_module(scholar)
 
 
 class RefreshTests(unittest.TestCase):
-    def test_access_denied_is_failure(self):
+    def test_access_denied_is_a_safe_noop(self):
         with patch.object(scholar, "scrape", side_effect=scholar.ScholarAccessDeniedError("403")):
-            with self.assertRaises(SystemExit):
-                scholar.fetch_profile()
+            self.assertIsNone(scholar.fetch_profile())
 
     def test_missing_count_is_failure(self):
         with self.assertRaises(SystemExit):

@@ -94,13 +94,19 @@ def fetch_profile():
     try:
         return scrape(url)
     except ScholarAccessDeniedError as exc:
-        raise SystemExit(
-            "Google Scholar denied this runner (%s); citation counts were NOT "
-            "refreshed. Existing pages are unchanged. Retry from a network "
-            "that can access Google Scholar." % exc
-        ) from exc
+        print(
+            "WARNING: Google Scholar denied this runner (%s); citation counts "
+            "were not refreshed. Existing pages are unchanged." % exc,
+            file=sys.stderr,
+        )
+        return None
     except RuntimeError as exc:
-        raise SystemExit("Could not read the Google Scholar profile: %s" % exc)
+        print(
+            "WARNING: Could not read the Google Scholar profile (%s); citation "
+            "counts were not refreshed. Existing pages are unchanged." % exc,
+            file=sys.stderr,
+        )
+        return None
 
 
 def parse_counts(page):
@@ -154,6 +160,8 @@ def rewrite(page, counts):
 
 def main():
     profile = fetch_profile()
+    if profile is None:
+        return
     counts = parse_counts(profile)
 
     pending = []

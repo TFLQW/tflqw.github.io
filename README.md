@@ -47,7 +47,8 @@ This avoids direct requests to Scholar from GitHub Actions, whose IP addresses
 are frequently blocked. The approach follows
 [this guide](https://zhuanlan.zhihu.com/p/2022718365395862200).
 
-Counts are refreshed daily at 06:17 UTC (07:17 Berlin winter / 08:17 summer) by the
+Counts are refreshed twice daily at 06:17 and 18:17 UTC
+(07:17/19:17 Berlin winter, 08:17/20:17 summer) by the
 [update-scholar-citations](./.github/workflows/update-scholar-citations.yml)
 workflow, which runs
 [update_scholar_citations.py](./.github/scripts/update_scholar_citations.py) and
@@ -65,13 +66,13 @@ commits the change when a count moves.
   creating a metadata branch. A total-citation badge cannot replace these
   per-paper counts.
 - Each refresh requests up to 100 papers per API call and follows pagination
-  when needed. A profile fitting on one page uses about 28–31 calls per month
-  on the daily schedule, plus manual runs and any transient retries. Check
+  when needed. A profile fitting on one page uses about 56–62 calls per month
+  on the twice-daily schedule, plus manual runs and any transient retries. Check
   SerpApi's current plan and quota in your dashboard.
 - A missing/invalid key, exhausted quota, failed fetch, invalid citation count,
   or unmatched page badge fails the refresh before either page is written.
   Existing citation numbers are kept. Network/server failures retry up to three
-  times; authentication and quota failures do not retry. Failed daily runs can
+  times; authentication and quota failures do not retry. Failed scheduled runs can
   be retried manually after fixing the issue.
 - A green refresh means the API was fetched and every badge was verified;
   unchanged counts also count as success. It does not verify the published

@@ -2,8 +2,8 @@ name: Update Google Scholar citation counts
 
 on:
   schedule:
-    # One daily refresh keeps SerpApi usage within a small monthly budget.
-    - cron: "17 6 * * *"
+    # Refresh twice daily, 12 hours apart, with a small SerpApi monthly budget.
+    - cron: "17 6,18 * * *"
   workflow_dispatch:
 
 permissions:

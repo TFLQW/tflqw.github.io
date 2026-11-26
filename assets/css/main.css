@@ -129,19 +129,30 @@ input, select, textarea {
 
 		h2.major {
 			position: relative;
-			border-top: solid 5px #e7eae8;
+			border-top: 0;
 			font-size: 1.65em;
 			text-align: center;
 			margin: 0 0 3em 0;
-			top: 0.775em;
+			top: 0;
 		}
+
+			h2.major:before {
+				content: '';
+				position: absolute;
+				left: 0;
+				right: 0;
+				top: 50%;
+				border-top: solid 5px #e7eae8;
+				z-index: 0;
+			}
 
 			h2.major span {
 				background: #fff;
 				position: relative;
 				display: inline-block;
-				top: -0.775em;
+				top: 0;
 				padding: 0 1.25em 0 1.25em;
+				z-index: 1;
 			}
 
 	h3, h4 {
@@ -2286,6 +2297,8 @@ input, select, textarea {
 
 	.box.highlight {
 		text-align: right;
+		position: relative;
+		z-index: 2;
 	}
 
 		.box.highlight h2 {

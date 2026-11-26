@@ -14,6 +14,34 @@
 		<style>
 			@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
 			@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap');
+			.projects-list {
+				margin-top: 1em;
+			}
+
+			.project-item {
+				display: grid;
+				grid-template-columns: 20% 70%;
+				align-items: start;
+			}
+
+			.project-date,
+			.project-name {
+				margin: 0 0 1.5em 0;
+			}
+
+			.project-date {
+				text-align: left;
+			}
+
+			.project-name {
+				text-align: right;
+			}
+
+			@media screen and (max-width: 980px) {
+				.project-item {
+					grid-template-columns: 50% 50%;
+				}
+			}
 		</style> 
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 	</head>
@@ -167,34 +195,30 @@
 						</div>
 					</div>
 
-					<div class="row">
-						<div class="col-2-left col-6-medium col-6-small">
-							<!-- Highlight -->
-								<div class="box intro" style="text-align:justify; margin: 1em 0 0 0;">
-									<p style="text-align:left; margin: 0 0 1.5em 0;">Jan. 2027 ~ Dec. 2029</p><br>
-									<p style="text-align:left; margin: 0 0 1.5em 0;">Jul. 2025 ~ Jun. 2027</p><br>
-									<p style="text-align:left; margin: 0 0 1.5em 0;">Nov. 2024 ~ Dec. 2027</p><br>
-									<p style="text-align:left; margin: 0 0 1.5em 0;">Sep. 2022 ~ Jun. 2024</p><br>
-									<p style="text-align:left; margin: 0 0 1.5em 0;">Feb. 2017 ~ Sep. 2022</p><br>
-									<p style="text-align:left; margin: 0 0 1.5em 0;">May. 2019 ~ Sep. 2021</p><br>
-									<!-- <p style="text-align:left; margin: 0 0 1.5em 0;">May. 2019 ~ Aug. 2019</p>
-									<p style="text-align:left; margin: 0 0 1.5em 0;">Dec. 2016 ~ Jun. 2017</p>
-									<p style="text-align:left; margin: 0 0 1.5em 0;">Dec. 2015 ~ May. 2016</p> -->
-								</div>
+					<div class="projects-list">
+						<div class="project-item">
+							<p class="project-date">Jan. 2027 ~ Dec. 2029</p>
+							<p class="project-name">Research on Humanoid Dual-Arm Precision Assembly Methods for Large Curved Panels in Aircraft Cabin Interiors <br><i>(Project Leader)</i><br/></p>
 						</div>
-						<div class="col-2-right col-6-medium col-6-small">
-							<!-- Highlight -->
-								<div class="box intro" style="text-align:right; margin: 1em 0 0 0;">
-									<p style="text-align:right; margin: 0 0 1.5em 0;">Research on Humanoid Dual-Arm Precision Assembly Methods for Large Curved Panels in Aircraft Cabin Interiors <br><i>(Project Leader)</i><br/></p>
-									<p style="text-align:right; margin: 0 0 1.5em 0;">Human-Like Behavior Learning Methods for Industrial Precision Manipulation Tasks <br><i>(Project Leader)</i><br/></p>
-									<p style="text-align:right; margin: 0 0 1.5em 0;">Efficient Learning Methods for Precision Robot Operations in Industrial Production Tasks <br><i>(Project Leader)</i><br/></p>
-									<p style="text-align:right; margin: 0 0 1.5em 0;">Human Robot Cooperation Technology and Application for Aviation Manufacturing<br><i>(Project Participant)</i><br/></p>
-									<p style="text-align:right; margin: 0 0 1.5em 0;">Fundamental Researches on Cooperative Dual-Arm Mobile Robot<br><i>(Project Participant)</i><br/></p>
-									<p style="text-align:right; margin: 0 0 1.5em 0;">Automatic grinding platform based on laser cleaning<br><i>(Project Participant)</i><br/></p>
-									<!-- <p style="text-align:right; margin: 0 0 1.5em 0;">2019 JCAR Cup Invitational Competition for Robotics Industrial Applications<br><i>(Project Participant)</i><br/></p> -->
-									<!-- <p style="text-align:right; margin: 0 0 1.5em 0;">Ant colony algorithm in the mobile robot path planning simulation research<br><i>(Project Leader)</i><br/></p> -->
-									<!-- <p style="text-align:right; margin: 0 0 2em 0;">Freescale cup national smart car competition<br><i>(Project Participant)</i><br/></p> -->
-								</div>
+						<div class="project-item">
+							<p class="project-date">Jul. 2025 ~ Jun. 2027</p>
+							<p class="project-name">Human-Like Behavior Learning Methods for Industrial Precision Manipulation Tasks <br><i>(Project Leader)</i><br/></p>
+						</div>
+						<div class="project-item">
+							<p class="project-date">Nov. 2024 ~ Dec. 2027</p>
+							<p class="project-name">Efficient Learning Methods for Precision Robot Operations in Industrial Production Tasks <br><i>(Project Leader)</i><br/></p>
+						</div>
+						<div class="project-item">
+							<p class="project-date">Sep. 2022 ~ Jun. 2024</p>
+							<p class="project-name">Human Robot Cooperation Technology and Application for Aviation Manufacturing<br><i>(Project Participant)</i><br/></p>
+						</div>
+						<div class="project-item">
+							<p class="project-date">Feb. 2017 ~ Sep. 2022</p>
+							<p class="project-name">Fundamental Researches on Cooperative Dual-Arm Mobile Robot<br><i>(Project Participant)</i><br/></p>
+						</div>
+						<div class="project-item">
+							<p class="project-date">May. 2019 ~ Sep. 2021</p>
+							<p class="project-name">Automatic grinding platform based on laser cleaning<br><i>(Project Participant)</i><br/></p>
 						</div>
 					</div>
 

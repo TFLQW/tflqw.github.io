@@ -1,42 +1,29 @@
 #!/usr/bin/env python3
 """Refresh the Google Scholar "Cited by" counters on the publication pages.
 
-Scrapes the citation counts from the public Google Scholar profile page and
-writes them into the existing ``class="cite-count"`` spans on P_by_year.html and
-P_by_type.html. If Scholar blocks the GitHub Actions IP address, leaves the
-published counts unchanged so the scheduled workflow can retry the next day.
+Fetches per-paper counts through SerpApi's Google Scholar Author API and writes
+them into the existing ``class="cite-count"`` spans on the publication pages.
+Requires SERPAPI_API_KEY. Fetch or validation failures exit unsuccessfully and
+leave both pages unchanged.
 """
 
 import html
-import random
+import json
+import os
 import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
 SCHOLAR_USER = "lNvHzJEAAAAJ"
-PROFILE_URL = (
-    "https://scholar.google.com/citations?hl=en&user={user}&cstart=0&pagesize=100"
-)
+API_URL = "https://serpapi.com/search.json"
 PAGES = [
     Path(__file__).resolve().parents[2] / name
     for name in ("P_by_year.html", "P_by_type.html")
 ]
-
-USER_AGENTS = [
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36",
-    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-]
-
-ROW_RE = re.compile(r'<tr class="gsc_a_tr">(.*?)</tr>', re.S)
-ROW_TITLE_RE = re.compile(r'<a href="([^"]*)"[^>]*class="gsc_a_at">(.*?)</a>', re.S)
-ROW_COUNT_RE = re.compile(r'class="gsc_a_ac[^"]*"[^>]*>\s*(\d*)\s*<')
 
 TOKEN_RE = re.compile(
     r'<a style="color: #000000; text-decoration: none;">(?P<title>.*?)</a>'
@@ -46,81 +33,104 @@ TOKEN_RE = re.compile(
 CITED_BY_RE = re.compile(r"Cited by \d+")
 
 
-class ScholarAccessDeniedError(RuntimeError):
-    """Raised when Google Scholar rejects an automated request."""
-
-
 def normalize(text):
     text = html.unescape(re.sub(r"<[^>]+>", "", text))
     text = text.replace("\u2013", "-").replace("\u2014", "-").replace("\xa0", " ")
     return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
 
 
-def scrape(url, attempts=3):
-    """Return the page body, retrying transient failures."""
+def request_profile(api_key, start, attempts=3):
+    """Request a page, retrying only network/server failures; never log the key."""
+    query = urllib.parse.urlencode({
+        "engine": "google_scholar_author",
+        "author_id": SCHOLAR_USER,
+        "hl": "en",
+        "num": 100,
+        "start": start,
+        "api_key": api_key,
+    })
+    request = urllib.request.Request(
+        API_URL + "?" + query, headers={"Accept": "application/json"}
+    )
     last_error = None
     for attempt in range(1, attempts + 1):
-        request = urllib.request.Request(
-            url,
-            headers={
-                "User-Agent": random.choice(USER_AGENTS),
-                "Accept-Language": "en-US,en;q=0.9",
-                "Accept": "text/html,application/xhtml+xml",
-            },
-        )
         try:
-            with urllib.request.urlopen(request, timeout=45) as response:
-                page = response.read().decode("utf-8", "ignore")
-            if "gsc_a_tr" in page:
-                return page
-            last_error = "response had no publication rows (captcha or API error)"
+            with urllib.request.urlopen(request, timeout=60) as response:
+                result = json.load(response)
         except urllib.error.HTTPError as exc:
-            if exc.code == 403:
-                raise ScholarAccessDeniedError("HTTP Error 403: Forbidden") from exc
-            last_error = str(exc)
-        except (urllib.error.URLError, TimeoutError) as exc:
-            last_error = str(exc)
+            exc.close()
+            if exc.code in (401, 403, 429):
+                raise SystemExit(
+                    "SerpApi HTTP %d: check SERPAPI_API_KEY and account quota. "
+                    "No pages were written." % exc.code
+                ) from None
+            if exc.code < 500:
+                raise SystemExit("SerpApi HTTP %d; no pages were written." % exc.code) from None
+            last_error = "SerpApi HTTP %d" % exc.code
+        except (urllib.error.URLError, TimeoutError, OSError):
+            last_error = "SerpApi network request failed"
+        except (ValueError, UnicodeError):
+            raise SystemExit("SerpApi returned invalid JSON; no pages were written.") from None
+        else:
+            if not isinstance(result, dict):
+                raise SystemExit("SerpApi returned an invalid response; no pages were written.")
+            if result.get("error") or result.get("search_metadata", {}).get("status") != "Success":
+                # Do not print the response: it can contain the authenticated URL.
+                raise SystemExit(
+                    "SerpApi search failed: check the API key, quota and service status. "
+                    "No pages were written."
+                )
+            return result
         print(
             "  attempt %d/%d failed: %s" % (attempt, attempts, last_error),
             file=sys.stderr,
         )
         if attempt < attempts:
-            time.sleep(20 * attempt)
-    raise RuntimeError(last_error)
+            time.sleep(5 * attempt)
+    raise SystemExit("%s; no pages were written." % last_error)
 
 
 def fetch_profile():
-    url = PROFILE_URL.format(user=SCHOLAR_USER)
-    try:
-        return scrape(url)
-    except ScholarAccessDeniedError as exc:
-        print(
-            "WARNING: Google Scholar denied this runner (%s); citation counts "
-            "were not refreshed. Existing pages are unchanged." % exc,
-            file=sys.stderr,
+    api_key = os.environ.get("SERPAPI_API_KEY", "").strip()
+    if not api_key:
+        raise SystemExit(
+            "Missing SERPAPI_API_KEY. Add it under Settings > Secrets and variables "
+            "> Actions > Repository secrets. No pages were written."
         )
-        return None
-    except RuntimeError as exc:
-        print(
-            "WARNING: Could not read the Google Scholar profile (%s); citation "
-            "counts were not refreshed. Existing pages are unchanged." % exc,
-            file=sys.stderr,
-        )
-        return None
+    articles = []
+    start = 0
+    for _ in range(20):
+        result = request_profile(api_key, start)
+        batch = result.get("articles")
+        if not isinstance(batch, list) or not batch:
+            raise SystemExit("SerpApi returned no publications; no pages were written.")
+        articles.extend(batch)
+        next_url = result.get("serpapi_pagination", {}).get("next")
+        if not next_url:
+            return {"articles": articles}
+        # Rebuild requests against API_URL, keeping the key out of pagination URLs.
+        # Current responses use start; older examples use cstart.
+        query = urllib.parse.parse_qs(urllib.parse.urlsplit(next_url).query)
+        offset = query.get("start", query.get("cstart", [""]))[0]
+        if not offset.isdigit() or int(offset) <= start:
+            raise SystemExit("Invalid SerpApi pagination; no pages were written.")
+        start = int(offset)
+    raise SystemExit("SerpApi pagination limit reached; no pages were written.")
 
 
-def parse_counts(page):
+def parse_counts(profile):
     counts = {}
-    for row in ROW_RE.findall(page):
-        title = ROW_TITLE_RE.search(row)
-        if not title:
-            continue
-        count = ROW_COUNT_RE.search(row)
-        if count is None:
-            raise SystemExit("Missing citation count for Scholar publication: %s" % title.group(2))
-        counts[normalize(title.group(2))] = (
-            int(count.group(1)) if count and count.group(1) else 0
-        )
+    for article in profile["articles"]:
+        title = article.get("title")
+        if not isinstance(title, str) or not normalize(title):
+            raise SystemExit("Missing publication title; no pages were written.")
+        count = article.get("cited_by", {}).get("value")
+        if type(count) is not int or count < 0:
+            raise SystemExit("Missing or invalid citation count for: %s" % title)
+        key = normalize(title)
+        if key in counts and counts[key] != count:
+            raise SystemExit("Ambiguous Scholar publication title: %s" % title)
+        counts[key] = count
     if not counts:
         raise SystemExit("No publications found on the Google Scholar profile")
     return counts
@@ -160,8 +170,6 @@ def rewrite(page, counts):
 
 def main():
     profile = fetch_profile()
-    if profile is None:
-        return
     counts = parse_counts(profile)
 
     pending = []

@@ -1860,6 +1860,29 @@ input, select, textarea {
 			width: 45%;
 			margin: 4em auto;
 		}
+		.image.face.wide {
+			width: 100%;
+			margin: 0 auto;
+		}
+		/* Feather all four edges of the photo into the page background.
+		   Eased (S-curve) stops instead of a linear ramp, so the outer border is
+		   nearly invisible and the fade has no visible start/end line. */
+		.image.face.wide img {
+			--feather:
+				transparent 0%,
+				rgba(0,0,0,0.04) 1.5%, rgba(0,0,0,0.14) 3%, rgba(0,0,0,0.30) 4.5%,
+				rgba(0,0,0,0.50) 6%,   rgba(0,0,0,0.70) 7.5%, rgba(0,0,0,0.86) 9%,
+				rgba(0,0,0,0.96) 10.5%, #000 12%,
+				#000 88%,
+				rgba(0,0,0,0.96) 89.5%, rgba(0,0,0,0.86) 91%, rgba(0,0,0,0.70) 92.5%,
+				rgba(0,0,0,0.50) 94%,   rgba(0,0,0,0.30) 95.5%, rgba(0,0,0,0.14) 97%,
+				rgba(0,0,0,0.04) 98.5%, transparent 100%;
+			border-radius: 0;
+			-webkit-mask-image: linear-gradient(to right, var(--feather)), linear-gradient(to bottom, var(--feather));
+			-webkit-mask-composite: source-in;
+			mask-image: linear-gradient(to right, var(--feather)), linear-gradient(to bottom, var(--feather));
+			mask-composite: intersect;
+		}
 		.image.school {
 			max-width: 50%;
 			max-height: 50%;	

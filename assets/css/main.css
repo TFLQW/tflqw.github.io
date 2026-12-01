@@ -3515,6 +3515,25 @@ input, select, textarea {
 			max-height: 4em;
 		}
 
+		/* Logo sized relative to the text lines beside it. The image is taken
+		   out of flow so it follows the text height instead of setting it. */
+		.cv-logo.fit-text {
+			position: relative;
+			align-self: stretch;
+		}
+
+			.cv-logo.fit-text img {
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				height: 80%; /* 0.8x the four text lines beside it */
+				width: auto;
+				max-width: 100%;
+				max-height: none;
+				object-fit: contain;
+				transform: translate(-50%, -50%);
+			}
+
 	/* Reviewing Service */
 	.cv-subhead {
 		font-family: 'Caveat', cursive;
@@ -3647,6 +3666,18 @@ input, select, textarea {
 			max-width: 7em;
 		}
 
+		.cv-logo.fit-text {
+			position: static;
+			align-self: center;
+		}
+
+			.cv-logo.fit-text img {
+				position: static;
+				height: auto;
+				max-height: 2.4em;
+				transform: none;
+			}
+
 		.cv-subhead {
 			font-size: x-large;
 			margin-left: 0;
@@ -3720,3 +3751,8 @@ input, select, textarea {
 			background: #035083;
 			color: #fff;
 		}
+
+/* About page: shrink a single logo to 0.9x its normal size (any screen width). */
+	.cv-logo.scale-90 img {
+		transform: scale(0.9);
+	}

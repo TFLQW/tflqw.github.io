@@ -3756,3 +3756,15 @@ input, select, textarea {
 	.cv-logo.scale-90 img {
 		transform: scale(0.9);
 	}
+
+/* Section-heading rows (.row > .off-3-left) are pulled up 50px by the
+   template's negative row margin; their transparent padding then covers the
+   last lines of the entry above and swallows clicks on Info/Pdf/Video/Cite.
+   Lift the entries above that padding so their links stay clickable. */
+	.pub-entry,
+	.cv-list-block,
+	.cv-langs,
+	ul.cv-bullets {
+		position: relative;
+		z-index: 1;
+	}

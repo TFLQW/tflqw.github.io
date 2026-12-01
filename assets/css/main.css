@@ -3680,3 +3680,43 @@ input, select, textarea {
 			object-position: center;
 		}
 	}
+
+/* Home page: CV icon sits in the same row as the other contact icons.
+   Its CV 中文 / CV ENG menu floats under the icon at every screen size
+   (the template's small-screen rules would otherwise push content down). */
+	ul.special li.cv-menu {
+		position: relative;
+	}
+
+		ul.special li.cv-menu > a {
+			cursor: pointer;
+		}
+
+		ul.special li.cv-menu .dropdown-content {
+			position: absolute;
+			top: 100%;
+			right: 0;
+			left: auto;
+			width: auto;
+			height: auto;
+			min-width: 6em;
+			padding: 0.25em 0;
+			border-radius: 6px;
+			z-index: 20;
+			white-space: nowrap;
+			line-height: 1.8em;
+		}
+
+		ul.special li.cv-menu:hover .dropdown-content,
+		ul.special li.cv-menu:focus-within .dropdown-content {
+			display: block;
+		}
+
+		ul.special li.cv-menu:focus-within {
+			top: -0.4em;
+		}
+
+		ul.special li.cv-menu:focus-within > a:before {
+			background: #035083;
+			color: #fff;
+		}

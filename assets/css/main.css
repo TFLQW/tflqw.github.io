@@ -2469,6 +2469,27 @@ input, select, textarea {
 		margin-bottom: 0;
 	}
 
+	/* Short pages: let the white main area grow so the footer sits at the
+	   bottom of the screen instead of leaving an empty grey band below it. */
+	#page-wrapper {
+		display: flex;
+		flex-direction: column;
+		min-height: 100vh;
+		min-height: 100dvh;
+	}
+
+		#page-wrapper > #main {
+			flex: 1 0 auto;
+		}
+
+	/* <=980px the body gets padding-top: 44px for the fixed title bar */
+	@media screen and (max-width: 980px) {
+		#page-wrapper {
+			min-height: calc(100vh - 44px);
+			min-height: calc(100dvh - 44px);
+		}
+	}
+
 /* Header */
 
 	#header {
@@ -2736,7 +2757,7 @@ input, select, textarea {
 
 	#footer {
 		text-align: center;
-		padding: 0em 0 0em 0;
+		padding: 0.4em 0;
 	}
 
 		#footer a {
@@ -2756,7 +2777,7 @@ input, select, textarea {
 	#copyright {
 		display: inline-block;
 		/* background: hsl(140, 7%, 91%); */
-		padding: 0.75em 2em 0.75em 2em;
+		padding: 0.4em 1em;
 		border-radius: 10px;
 		color: #8b9790;
 		margin: 0em 0 0 0;
@@ -2931,7 +2952,7 @@ input, select, textarea {
 		/* Footer */
 
 			#footer {
-				padding: 6em 0 6em 0;
+				padding: 0.5em 0;
 			}
 				/* 下拉内容 (默认隐藏) */
 	}
@@ -3353,7 +3374,7 @@ input, select, textarea {
 		/* Footer */
 
 			#footer {
-				padding: 3em 0;
+				padding: 0.5em 0 0.75em 0;
 			}
 
 		/* Copyright */
@@ -3421,3 +3442,241 @@ input, select, textarea {
 		cursor: default;
 	}
 
+
+/* ------------------------------------------------------------------
+   CV + publication layout (About Me, Publications)
+   One grid per entry so date / details / logo can never drift apart.
+   ------------------------------------------------------------------ */
+
+	/* Section headings (Education, 2025, ...) span the full width and sit on
+	   the same left edge as the content at every screen size. The h2s carry an
+	   inline text-align:center, hence !important. */
+	.cv-page #main .row > .off-3-left {
+		width: 100%;
+	}
+
+	.cv-page #main .box.highlight h2 {
+		text-align: left !important;
+	}
+
+	/* Education / Experience / Projects: date | details | logo */
+	.cv-list-block {
+		margin: 1.5em 0 1em 0;
+	}
+
+	.cv-entry {
+		display: grid;
+		grid-template-columns: 11em minmax(0, 1fr) 9em;
+		grid-template-areas: "date body logo";
+		column-gap: 2em;
+		align-items: center;
+		padding: 1em 0;
+	}
+
+		.cv-entry > * {
+			margin: 0;
+		}
+
+		.cv-date {
+			grid-area: date;
+			align-self: start;
+			white-space: nowrap;
+		}
+
+		.cv-body {
+			grid-area: body;
+			text-align: right;
+		}
+
+		.cv-body a {
+			color: #6b7770;
+			font-weight: bold;
+		}
+
+		.cv-role {
+			font-style: italic;
+		}
+
+		.cv-logo {
+			grid-area: logo;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+
+		.cv-logo img {
+			display: block;
+			max-width: 100%;
+			max-height: 4.5em;
+			object-fit: contain;
+		}
+
+		.cv-logo.round img {
+			max-height: 4em;
+		}
+
+	/* Reviewing Service */
+	.cv-subhead {
+		font-family: 'Caveat', cursive;
+		text-transform: none;
+		font-size: xx-large;
+		color: #48bbe9;
+		margin: 1em 0 0.5em 0.5em;
+		line-height: 1.2em;
+	}
+
+	ul.cv-bullets {
+		margin: 0 0 1em 1.5em;
+		padding-left: 1em;
+	}
+
+		ul.cv-bullets li {
+			padding-left: 0.5em;
+			margin: 0 0 0.6em 0;
+		}
+
+	/* Languages */
+	.cv-langs {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 1em 2em;
+		margin: 1.5em 0 1em 0;
+	}
+
+		.cv-lang {
+			display: flex;
+			align-items: center;
+			gap: 0.75em;
+		}
+
+		.cv-lang img {
+			height: 2.2em;
+			width: auto;
+		}
+
+	/* Publications: text | thumbnail */
+	.pub-entry {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 16em;
+		column-gap: 3em;
+		align-items: center;
+		padding: 1.25em 0;
+	}
+
+		.pub-text p {
+			margin: 0;
+			text-align: left;
+		}
+
+		.pub-thumb {
+			display: flex;
+			justify-content: flex-end;
+		}
+
+		.pub-thumb img {
+			display: block;
+			width: 100%;
+			max-height: 11em;
+			object-fit: contain;
+			object-position: right center;
+			border-radius: 6px;
+		}
+
+	@media screen and (max-width: 1280px) {
+		.cv-entry {
+			grid-template-columns: 9.5em minmax(0, 1fr) 7.5em;
+			column-gap: 1.5em;
+		}
+
+		.pub-entry {
+			grid-template-columns: minmax(0, 1fr) 13em;
+			column-gap: 2em;
+		}
+	}
+
+	/* Tablet: keep the three columns, just narrower */
+	@media screen and (max-width: 980px) {
+		.cv-entry {
+			grid-template-columns: 10.5em minmax(0, 1fr) 6em;
+			column-gap: 1.25em;
+		}
+
+		.cv-logo img {
+			max-height: 3.5em;
+		}
+
+		.pub-entry {
+			grid-template-columns: minmax(0, 1fr) 11em;
+			column-gap: 1.5em;
+		}
+	}
+
+	/* Phone: date + logo on one line, details full width below, all left-aligned */
+	@media screen and (max-width: 736px) {
+		.cv-entry {
+			grid-template-columns: minmax(0, 1fr) auto;
+			grid-template-areas:
+				"date logo"
+				"body body";
+			row-gap: 0.4em;
+			padding: 0.9em 0;
+			border-bottom: solid 1px #eef0ef;
+		}
+
+		.cv-entry:last-child {
+			border-bottom: 0;
+		}
+
+		.cv-date {
+			align-self: center;
+			font-weight: bold;
+		}
+
+		.cv-body {
+			text-align: left;
+		}
+
+		.cv-logo {
+			justify-content: flex-end;
+		}
+
+		.cv-logo img,
+		.cv-logo.round img {
+			max-height: 2.4em;
+			max-width: 7em;
+		}
+
+		.cv-subhead {
+			font-size: x-large;
+			margin-left: 0;
+		}
+
+		ul.cv-bullets {
+			margin-left: 0.5em;
+		}
+
+		.cv-langs {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		/* Thumbnail on top, text below */
+		.pub-entry {
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: 0.75em;
+			padding: 1em 0 1.5em 0;
+		}
+
+		.pub-thumb {
+			order: -1;
+			justify-content: center;
+		}
+
+		.pub-thumb img {
+			width: auto;
+			max-width: 100%;
+			max-height: 12em;
+			object-position: center;
+		}
+	}

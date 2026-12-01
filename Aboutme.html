@@ -14,38 +14,10 @@
 		<style>
 			@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
 			@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap');
-			.projects-list {
-				margin-top: 1em;
-			}
-
-			.project-item {
-				display: grid;
-				grid-template-columns: 20% 70%;
-				align-items: start;
-			}
-
-			.project-date,
-			.project-name {
-				margin: 0 0 1.5em 0;
-			}
-
-			.project-date {
-				text-align: left;
-			}
-
-			.project-name {
-				text-align: right;
-			}
-
-			@media screen and (max-width: 980px) {
-				.project-item {
-					grid-template-columns: 50% 50%;
-				}
-			}
 		</style> 
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 	</head>
-	<body class="is-preload">
+	<body class="is-preload cv-page">
 		<div id="page-wrapper">
 			<!-- Header -->
 			<header id="header">
@@ -83,29 +55,16 @@
 						</div>
 					</div>
 
-					<div class="row">
-						<div class="col-3-left col-6-medium col-4-small">
-							<!-- Highlight -->
-								<div class="box intro" style="text-align:justify; margin: 	em 0 0 0;">
-									<p style="margin: 0 0 5em 0;">Sep. 2017 ~ Jun. 2024</p>
-									<p style="margin: 0 0 1.5em 0;">Sep. 2013 ~ Jun. 2017</p>
-								</div>
+					<div class="cv-list-block">
+						<div class="cv-entry">
+							<p class="cv-date">Sep. 2017 ~ Jun. 2024</p>
+							<p class="cv-body">PhD - Mechanical Engineering<br/>State Key Laboratory of Robotics and System<br/><a href="http://en.hit.edu.cn/" target="_blank">Harbin Institute of Technology</a>, Harbin, China</p>
+							<div class="cv-logo round"><img src="images/Hit.jpg" alt="" /></div>
 						</div>
-						<div class="col-3-mid col-6-medium col-4-small">
-							<!-- Highlight -->
-								<div class="box intro" style="text-align:right; margin: 1em 0 0 0;">
-									<p>PhD - Mechanical Engineering <br/> State Key Laboratory of Robotics and System<br/>
-										<a href="http://en.hit.edu.cn/" target="_blank" style="color: #6b7770;font-weight: bold;">Harbin Institute of Technology</a>, Harbin, China</p>
-									<p>BSc - Mechanical Design manufacture and Automation<br/> School of Mechanical Engineering<br/>
-										<a href="https://en.dlut.edu.cn/" target="_blank" style="color: #6b7770;font-weight: bold;">Dalian University of Technology</a>, Dalian, China</p>
-								</div>
-						</div>
-						<div class="col-3-right col-6-medium col-4-small">
-							<!-- Highlight -->
-								<div class="box intro" style="text-align: center; margin: 1em 0 0 0;">
-									<a class="image school" style="margin-top: -0.5em;"><img src="images/Hit.jpg" alt="" /></a>
-									<a class="image school" style="margin-top: 2em;"><img src="images/Dut.jpg" alt="" /></a>
-								</div>
+						<div class="cv-entry">
+							<p class="cv-date">Sep. 2013 ~ Jun. 2017</p>
+							<p class="cv-body">BSc - Mechanical Design manufacture and Automation<br/>School of Mechanical Engineering<br/><a href="https://en.dlut.edu.cn/" target="_blank">Dalian University of Technology</a>, Dalian, China</p>
+							<div class="cv-logo round"><img src="images/Dut.jpg" alt="" /></div>
 						</div>
 					</div>
 
@@ -119,69 +78,21 @@
 						</div>
 					</div>
 
-					<div class="row">
-						<div class="col-3-left col-6-medium col-4-small">
-							<!-- Highlight -->
-								<div class="box intro" style="text-align:justify; margin: 1em 0 0 0;">
-									<p>Jul. 2026 ~ Now</p>
-								</div>
+					<div class="cv-list-block">
+						<div class="cv-entry">
+							<p class="cv-date">Jul. 2026 ~ Now</p>
+							<p class="cv-body">Postdoctoral Researcher -<br/>Robot Learning and Interaction/Human-centered Robotics and AI<br/><a href="https://www.idiap.ch/en" target="_blank">Idiap Research Institute</a>, Martigny, Switzerland</p>
+							<div class="cv-logo"><img src="images/idiap.png" alt="" /></div>
 						</div>
-						<div class="col-3-mid col-6-medium col-4-small">
-							<!-- Highlight -->
-								<div class="box intro" style="text-align:right; margin: 1em 0 0 0;">
-									<p>Postdoctoral Researcher - <br/>	Robot Learning and Interaction/Human-centered Robotics and AI<br/>
-										<a href="https://www.idiap.ch/en" target="_blank" style="color: #6b7770;font-weight: bold;">Idiap Research Institute</a>, Martigny, Switzerland</p>
-								</div>
+						<div class="cv-entry">
+							<p class="cv-date">Aug. 2024 ~ Now</p>
+							<p class="cv-body">Assistant Researcher -<br/>Robotics Laboratory<br/><a href="https://sia.cas.cn/" target="_blank">Shenyang Institute of Automation, Chinese Academy of Sciences</a>, Shenyang, China</p>
+							<div class="cv-logo"><img src="images/SIA.jpg" alt="" /></div>
 						</div>
-						<div class="col-3-right col-6-medium col-4-small">
-							<!-- Highlight -->
-								<div class="box intro" style="text-align: center; margin: 0 0 0 0;">
-									<a class="image school" style="margin-top: 1.5em; max-width: 70%; max-height: 70%;"><img src="images/idiap.png" alt="" /></a>
-								</div>
-						</div>
-					</div>
-
-					<div class="row">
-						<div class="col-3-left col-6-medium col-4-small">
-							<!-- Highlight -->
-								<div class="box intro" style="text-align:justify; margin: 1em 0 0 0;">
-									<p>Aug. 2024 ~ Now</p>
-								</div>
-						</div>
-						<div class="col-3-mid col-6-medium col-4-small">
-							<!-- Highlight -->
-								<div class="box intro" style="text-align:right; margin: 1em 0 0 0;">
-									<p>Assistant Researcher - <br/>	Robotics Laboratory<br/>
-										<a href="https://sia.cas.cn/" target="_blank" style="color: #6b7770;font-weight: bold;">Shenyang Institute of Automation, Chinese Academy of Sciences</a>, Shenyang, China</p>
-								</div>
-						</div>
-						<div class="col-3-right col-6-medium col-4-small">
-							<!-- Highlight -->
-								<div class="box intro" style="text-align: center; margin: 0 0 0 0;">
-									<a class="image school" style="margin-top: 1.0em; max-width: 100%; max-height: 100%;"><img src="images/SIA.jpg" alt="" /></a>
-								</div>
-						</div>
-					</div>
-
-					<div class="row">
-						<div class="col-3-left col-6-medium col-4-small">
-							<!-- Highlight -->
-								<div class="box intro" style="text-align:justify; margin: 1em 0 0 0;">
-									<p>Feb. 2021 ~ Sep. 2022</p>
-								</div>
-						</div>
-						<div class="col-3-mid col-6-medium col-4-small">
-							<!-- Highlight -->
-								<div class="box intro" style="text-align:right; margin: 1em 0 0 0;">
-									<p>Research Intern - <br/>	Robot Learning and Interaction<br/>
-										<a href="https://www.idiap.ch/en" target="_blank" style="color: #6b7770;font-weight: bold;">Idiap Research Institute</a>, Martigny, Switzerland</p>
-								</div>
-						</div>
-						<div class="col-3-right col-6-medium col-4-small">
-							<!-- Highlight -->
-								<div class="box intro" style="text-align: center; margin: 0 0 0 0;">
-									<a class="image school" style="margin-top: 1.5em; max-width: 70%; max-height: 70%;"><img src="images/idiap.png" alt="" /></a>
-								</div>
+						<div class="cv-entry">
+							<p class="cv-date">Feb. 2021 ~ Sep. 2022</p>
+							<p class="cv-body">Research Intern -<br/>Robot Learning and Interaction<br/><a href="https://www.idiap.ch/en" target="_blank">Idiap Research Institute</a>, Martigny, Switzerland</p>
+							<div class="cv-logo"><img src="images/idiap.png" alt="" /></div>
 						</div>
 					</div>
 
@@ -195,30 +106,30 @@
 						</div>
 					</div>
 
-					<div class="projects-list">
-						<div class="project-item">
-							<p class="project-date">Jan. 2027 ~ Dec. 2029</p>
-							<p class="project-name">Research on Humanoid Dual-Arm Precision Assembly Methods for Large Curved Panels in Aircraft Cabin Interiors <br><i>(Project Leader)</i><br/></p>
+					<div class="cv-list-block">
+						<div class="cv-entry">
+							<p class="cv-date">Jan. 2027 ~ Dec. 2029</p>
+							<p class="cv-body">Research on Humanoid Dual-Arm Precision Assembly Methods for Large Curved Panels in Aircraft Cabin Interiors<br/><span class="cv-role">(Project Leader)</span></p>
 						</div>
-						<div class="project-item">
-							<p class="project-date">Jul. 2025 ~ Jun. 2027</p>
-							<p class="project-name">Human-Like Behavior Learning Methods for Industrial Precision Manipulation Tasks <br><i>(Project Leader)</i><br/></p>
+						<div class="cv-entry">
+							<p class="cv-date">Jul. 2025 ~ Jun. 2027</p>
+							<p class="cv-body">Human-Like Behavior Learning Methods for Industrial Precision Manipulation Tasks<br/><span class="cv-role">(Project Leader)</span></p>
 						</div>
-						<div class="project-item">
-							<p class="project-date">Nov. 2024 ~ Dec. 2027</p>
-							<p class="project-name">Efficient Learning Methods for Precision Robot Operations in Industrial Production Tasks <br><i>(Project Leader)</i><br/></p>
+						<div class="cv-entry">
+							<p class="cv-date">Nov. 2024 ~ Dec. 2027</p>
+							<p class="cv-body">Efficient Learning Methods for Precision Robot Operations in Industrial Production Tasks<br/><span class="cv-role">(Project Leader)</span></p>
 						</div>
-						<div class="project-item">
-							<p class="project-date">Sep. 2022 ~ Jun. 2024</p>
-							<p class="project-name">Human Robot Cooperation Technology and Application for Aviation Manufacturing<br><i>(Project Participant)</i><br/></p>
+						<div class="cv-entry">
+							<p class="cv-date">Sep. 2022 ~ Jun. 2024</p>
+							<p class="cv-body">Human Robot Cooperation Technology and Application for Aviation Manufacturing<br/><span class="cv-role">(Project Participant)</span></p>
 						</div>
-						<div class="project-item">
-							<p class="project-date">Feb. 2017 ~ Sep. 2022</p>
-							<p class="project-name">Fundamental Researches on Cooperative Dual-Arm Mobile Robot<br><i>(Project Participant)</i><br/></p>
+						<div class="cv-entry">
+							<p class="cv-date">Feb. 2017 ~ Sep. 2022</p>
+							<p class="cv-body">Fundamental Researches on Cooperative Dual-Arm Mobile Robot<br/><span class="cv-role">(Project Participant)</span></p>
 						</div>
-						<div class="project-item">
-							<p class="project-date">May. 2019 ~ Sep. 2021</p>
-							<p class="project-name">Automatic grinding platform based on laser cleaning<br><i>(Project Participant)</i><br/></p>
+						<div class="cv-entry">
+							<p class="cv-date">May. 2019 ~ Sep. 2021</p>
+							<p class="cv-body">Automatic grinding platform based on laser cleaning<br/><span class="cv-role">(Project Participant)</span></p>
 						</div>
 					</div>
 
@@ -232,139 +143,26 @@
 						</div>
 					</div>
 					
-					<div class="row">
-						<div class="off-3-left col-6-medium col-12-small">
-							<div class="box highlight" style="margin: 0em 0 0em 1.5em;">
-								<header>
-									<h2 style="text-transform: none; font-size: xx-large; text-align: center; color: #48bbe9; font-family: 'Caveat', cursive;">&#9672 Editorial Board Member</h2>
-								</header>
-							</div>
-						</div>
-					</div>
-
-					<div class="row">
-						<div class="col-12 col-6-medium col-12-small">
-							<!-- Highlight -->
-							<div class="box feature" style="margin: 0em 0 0em 3.5em;">
-								<p style="text-align:justify; display: list-item;">Biomimetic Intelligence and Robotics【Young Editorial Board Member】</p>
-							</div>
-						</div>
-					</div>
-
-					<div class="row">
-						<div class="col-12 col-6-medium col-12-small">
-							<!-- Highlight -->
-							<div class="box feature" style="margin: -1.5em 0 0em 3.5em;">
-								<p style="text-align:justify; display: list-item;">IEEE International Conference on Robotics and Automation (ICRA 2026 Vienna / 2027 Seoul)【Associate Editor】</p>
-							</div>
-						</div>
-					</div>
-
-					<div class="row">
-						<div class="col-12 col-6-medium col-12-small">
-							<!-- Highlight -->
-							<div class="box feature" style="margin: -1.5em 0 0em 3.5em;">
-								<p style="text-align:justify; display: list-item;">Frontiers in Robotics and AI【Topic Editors】</p>
-							</div>
-						</div>
-					</div>
-
-					<div class="row">
-						<div class="off-3-left col-6-medium col-12-small">
-							<div class="box highlight" style="margin: -1.5em 0 0em 1.5em;">
-								<header>
-									<h2 style="text-transform: none; font-size: xx-large; text-align: center; color: #48bbe9; font-family: 'Caveat', cursive;">&#9672 Reviewer</h2>
-								</header>
-							</div>
-						</div>
-					</div>
-
-					<div class="row">
-						<div class="col-12 col-6-medium col-12-small">
-							<!-- Highlight -->
-							<div class="box feature" style="margin: 0em 0 0em 3.5em;">
-								<p style="text-align:justify; display: list-item;">IEEE Transactions on Robotics (T-RO)</p>
-							</div>
-						</div>
-					</div>
-					<div class="row">
-						<div class="col-12 col-6-medium col-12-small">
-							<!-- Highlight -->
-							<div class="box feature" style="margin: -1.5em 0em 0em 3.5em;">
-								<p style="text-align:justify; display: list-item;">IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</p>
-							</div>
-						</div>
-					</div>
-					<div class="row">
-						<div class="col-12 col-6-medium col-12-small">
-							<!-- Highlight -->
-							<div class="box feature" style="margin: -1.5em 0 0em 3.5em;">
-								<p style="text-align:justify; display: list-item;">Robotics and Autonomous Systems (RAS)</p>
-							</div>
-						</div>
-					</div>
-					<div class="row">
-						<div class="col-12 col-6-medium col-12-small">
-							<!-- Highlight -->
-							<div class="box feature" style="margin: -1.5em 0 0em 3.5em;">
-								<p style="text-align:justify; display: list-item;">IEEE Transactions on Industrial Electronics (TIE)</p>
-							</div>
-						</div>
-					</div>
-					<div class="row">
-						<div class="col-12 col-6-medium col-12-small">
-							<!-- Highlight -->
-							<div class="box feature" style="margin: -1.5em 0 0em 3.5em;">
-								<p style="text-align:justify; display: list-item;">Journal of Field Robotics (JFR)</p>
-							</div>
-						</div>
-					</div>
-					<div class="row">
-						<div class="col-12 col-6-medium col-12-small">
-							<!-- Highlight -->
-							<div class="box feature" style="margin: -1.5em 0 0em 3.5em;">
-								<p style="text-align:justify; display: list-item;">IEEE Transactions on Automation Science and Engineering (T-ASE)</p>
-							</div>
-						</div>
-					</div>
-					<div class="row">
-						<div class="col-12 col-6-medium col-12-small">
-							<!-- Highlight -->
-							<div class="box feature" style="margin: -1.5em 0 0em 3.5em;">
-								<p style="text-align:justify; display: list-item;">Journal of Intelligent & Robotic Systems</p>
-							</div>
-						</div>
-					</div>
-					<!-- <div class="row">
-						<div class="col-12 col-6-medium col-12-small">
-							<div class="box feature" style="margin: -1.5em 0 0em 3.5em;">
-								<p style="text-align:justify; display: list-item;">IEEE Access</p>
-							</div>
-						</div>
-					</div> -->
-					<div class="row">
-						<div class="col-12 col-6-medium col-12-small">
-							<!-- Highlight -->
-							<div class="box feature" style="margin: -1.5em 0 0em 3.5em;">
-								<p style="text-align:justify; display: list-item;">IEEE International Conference on Automation Science and Engineering (CASE)</p>
-							</div>
-						</div>
-					</div>
-					<!-- <div class="row">
-						<div class="col-12 col-6-medium col-12-small">
-							<div class="box feature" style="margin: -1.5em 0 0em 3.5em;">
-								<p style="text-align:justify; display: list-item;">WRC Symposium on Advanced Robotics and Automation (WRC SARA)</p>
-							</div>
-						</div>
-					</div> -->
-					<div class="row">
-						<div class="col-12 col-6-medium col-12-small">
-							<!-- Highlight -->
-							<div class="box feature" style="margin: -1.5em 0 0em 3.5em;">
-								<p style="text-align:justify; display: list-item;">《机器人》</p>
-							</div>
-						</div>
-					</div>
+					<h3 class="cv-subhead">&#9672; Editorial Board Member</h3>
+					<ul class="cv-bullets">
+						<li>Biomimetic Intelligence and Robotics【Young Editorial Board Member】</li>
+						<li>IEEE International Conference on Robotics and Automation (ICRA 2026 Vienna / 2027 Seoul)【Associate Editor】</li>
+						<li>Frontiers in Robotics and AI【Topic Editors】</li>
+					</ul>
+					<h3 class="cv-subhead">&#9672; Reviewer</h3>
+					<ul class="cv-bullets">
+						<li>IEEE Transactions on Robotics (T-RO)</li>
+						<li>IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</li>
+						<li>Robotics and Autonomous Systems (RAS)</li>
+						<li>IEEE Transactions on Industrial Electronics (TIE)</li>
+						<li>Journal of Field Robotics (JFR)</li>
+						<li>IEEE Transactions on Automation Science and Engineering (T-ASE)</li>
+						<li>Journal of Intelligent &amp; Robotic Systems</li>
+						<!-- <li>IEEE Access</li> -->
+						<li>IEEE International Conference on Automation Science and Engineering (CASE)</li>
+						<!-- <li>WRC Symposium on Advanced Robotics and Automation (WRC SARA)</li> -->
+						<li>《机器人》</li>
+					</ul>
 
 					<!-- <div class="row">
 						<div class="off-3-left col-6-medium col-12-small">
@@ -428,35 +226,11 @@
 						</div>
 					</div>
 
-					<div class="row">
-						<div class="col-lang-left col-6-medium col-12-small">
-							<!-- Highlight -->
-								<div class="box intro" style="margin: 1em 0 0 0.8em;">
-									<a class="image school" style="max-width: 12%; max-height: 10%; vertical-align: middle;"><img src="images/CN.jpg" alt="" /></a>
-									<span style="text-align:justify;">Chinese (Native Language)</span>
-								</div>							
-						</div>
-						<div class="col-lang-mid col-6-medium col-12-small">
-							<!-- Highlight -->
-							<div class="box intro" style="margin: 1em 0em 0em 3em;">
-								<a class="image school" style="max-width: 12%; max-height: 10%; vertical-align: middle;"><img src="images/UK.png" alt="" /></a>
-								<span style="text-align:justify;">English (Fluent)</span>
-							</div>	
-						</div>
-						<div class="col-lang-right col-6-medium col-12-small">
-							<!-- Highlight -->
-							<div class="box intro" style="margin: 1em 0 0 0;">
-								<a class="image school" style="max-width: 12%; max-height: 10%; vertical-align: middle;"><img src="images/JP.png" alt="" /></a>
-								<span style="text-align:justify;">Japanese (Some knowledge of)</span>
-							</div>	
-						</div>
-						<!-- <div class="col-lang-mid col-6-medium col-12-small"> -->
-							<!-- Highlight -->
-							<!-- <div class="box intro" style="margin: 0 0 0 0.8em;">
-								<a class="image school" style="max-width: 12%; max-height: 10%; vertical-align: middle;"><img src="images/FR.png" alt="" /></a>
-								<span style="text-align:justify;">French (Learning)</span>
-							</div>	
-						</div> -->
+					<div class="cv-langs">
+						<span class="cv-lang"><img src="images/CN.jpg" alt="" />Chinese (Native Language)</span>
+						<span class="cv-lang"><img src="images/UK.png" alt="" />English (Fluent)</span>
+						<span class="cv-lang"><img src="images/JP.png" alt="" />Japanese (Some knowledge of)</span>
+						<!-- <span class="cv-lang"><img src="images/FR.png" alt="" />French (Learning)</span> -->
 					</div>
 				</div>
 			</section>
@@ -469,7 +243,7 @@
 					<!-- Copyright -->
 						<div id="copyright">
 							<ul class="menu">
-								<li>&copy; 2025 Boyang Ti. All rights reserved</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+								<li>&copy; 2026 Boyang Ti. All rights reserved</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
 							</ul>
 						</div>
 
